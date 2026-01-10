@@ -1,0 +1,10 @@
+langgraph
+langchain-openai
+pydantic
+pyomo
+highspy
+python-dotenv
+fastapi
+uvicorn
+python-multipart
+pdfplumber
