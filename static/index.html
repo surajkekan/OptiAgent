@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous OR Pipeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Operations Research Agentic AI Formulator</h1>
+            <p>Transform unstructured business narratives into executable Pyomo models via Agentic AI.</p>
+        </header>
+
+        <main>
+            <!-- Input Layer -->
+            <section class="card input-section glass">
+                <h2>1. Define the Problem</h2>
+                
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-target="text-input">Raw Text</button>
+                    <button class="tab-btn" data-target="pdf-input">Upload PDF</button>
+                </div>
+                
+                <!-- Text Input -->
+                <div id="text-input" class="tab-content active">
+                    <textarea id="problem-text" placeholder="E.g., A bakery makes 2 types of cakes: vanilla and chocolate. Vanilla cake requires 2 units of sugar and 1 hour of labor..."></textarea>
+                </div>
+                
+                <!-- PDF Upload -->
+                <div id="pdf-input" class="tab-content">
+                    <div class="upload-zone" id="drop-zone">
+                        <input type="file" id="pdf-file" accept=".pdf" hidden>
+                        <p>Drag & Drop a PDF or <span class="highlight">Browse files</span></p>
+                    </div>
+                </div>
+
+                <button id="extract-btn" class="primary-btn" style="display:none;">Extract Text from PDF</button>
+                <button id="solve-btn" class="primary-btn animate-gradient">Generate Pipeline Model</button>
+                
+                <div id="loading-indicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <div class="active-agent-box">
+                        <p>Currently Executing: <strong id="current-agent" style="color: var(--primary);">Interpreter</strong></p>
+                    </div>
+                    <div id="pipeline-timeline" class="timeline glass">
+                        <h3>Agent Execution Logs</h3>
+                        <ul id="timeline-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <div id="results-wrapper" class="results-wrapper hidden">
+                
+                <!-- Schema Breakdown -->
+                <section class="card schema-section glass">
+                    <h2>2. Extracted Schema (<span class="status-badge success">Interpreter</span>)</h2>
+                    
+                    <div class="schema-grid">
+                        <div class="schema-col">
+                            <h3>Decision Variables</h3>
+                            <ul id="vars-list" class="schema-list"></ul>
+                        </div>
+                        <div class="schema-col">
+                            <h3>Constraints</h3>
+                            <ul id="constraints-list" class="schema-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Generated Code -->
+                <section class="card code-section glass">
+                    <h2>3. Generated Model (<span class="status-badge info">Formulator & Verifier</span>)</h2>
+                    <div class="code-execution-stats">
+                        <span id="iter-count" class="stat">Iterations: 1</span>
+                        <span id="final-status" class="stat badge">Status</span>
+                    </div>
+                    
+                    <div class="code-wrapper">
+                        <pre><code id="pyomo-code"></code></pre>
+                    </div>
+                    
+                    <div class="solver-output glass">
+                        <h3>Solver Output</h3>
+                        <pre id="solver-logs"></pre>
+                        <div id="solver-feedback" class="feedback hidden"></div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
